@@ -1,0 +1,7 @@
+# Reproducibility and architecture
+
+The prototype separates an operator-whitelisted expression tree and its interpreter, numerical diagnostics, basic structural traversal, generator, synthetic evaluation and SQLite storage. Tree canonicalization currently sorts commutative operands only; it is not a complete mathematical equivalence procedure. Protected operations have explicit finite-domain transforms; overflow in compositions remains possible and is not masked.
+
+The smoke generator has a smaller, fixed-depth grammar and uses structural descriptors from model traversal. It is not an autoregressive tree generator. It learns from measured validation accuracy using policy gradients. The search phase samples from a frozen policy, but selects the best candidate using the held-out architecture's validation score; therefore this is a pipeline smoke check, not a valid zero-shot evaluation. The numeric validator is not yet wired into candidate search. The SQLite store saves run JSON and failures at run level; it does not capture the full required experiment provenance or provide crash-safe per-trial checkpoints.
+
+Run seeds, code revision, environment, hardware, dataset provenance, complete configuration and model initialization references must be captured before any formal research claim. GPU, mixed precision, data leakage checks, checkpoint/resume and exported artifacts need separate validation.
